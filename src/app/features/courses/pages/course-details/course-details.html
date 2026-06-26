@@ -1,0 +1,164 @@
+<section class="mx-auto max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
+  <!-- Back link -->
+  <a
+    routerLink="/courses"
+    class="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-brand-600"
+  >
+    <svg
+      class="size-4"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="2"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+    </svg>
+    Back to courses
+  </a>
+
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+    @if (loading()) {
+      <div class="flex items-center justify-center py-20">
+        <svg
+          class="size-8 animate-spin text-brand-600"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"
+          ></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"
+          ></path>
+        </svg>
+        <span class="sr-only">Loading course…</span>
+      </div>
+    } @else if (error()) {
+      <div class="px-6 py-16 text-center">
+        <div class="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-red-50">
+          <svg
+            class="size-7 text-red-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+            />
+          </svg>
+        </div>
+        <h2 class="text-base font-semibold text-slate-800">{{ error() }}</h2>
+        <p class="mt-1 text-sm text-slate-500">The course may have been removed.</p>
+        <a
+          routerLink="/courses"
+          class="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700"
+        >
+          Back to courses
+        </a>
+      </div>
+    } @else if (course(); as course) {
+      <!-- Header -->
+      <div
+        class="flex flex-col gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-start sm:justify-between"
+      >
+        <div>
+          <div class="mb-2"><app-status-badge [status]="course.status" /></div>
+          <h1 class="text-2xl font-bold tracking-tight text-slate-900">{{ course.courseName }}</h1>
+          <p class="mt-1 text-sm text-slate-500">by {{ course.instructorName }}</p>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <a
+            [routerLink]="['/courses', course.id, 'edit']"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+          >
+            <svg
+              class="size-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.8"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125"
+              />
+            </svg>
+            Edit
+          </a>
+          <button
+            type="button"
+            (click)="onDelete()"
+            class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+          >
+            <svg
+              class="size-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.8"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+              />
+            </svg>
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <!-- Details grid -->
+      <dl class="grid grid-cols-1 gap-px overflow-hidden bg-slate-100 sm:grid-cols-2">
+        <div class="bg-white p-6">
+          <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Category</dt>
+          <dd class="mt-1 text-sm font-medium text-slate-800">{{ course.category }}</dd>
+        </div>
+        <div class="bg-white p-6">
+          <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Duration</dt>
+          <dd class="mt-1 text-sm font-medium text-slate-800">{{ course.duration }} hours</dd>
+        </div>
+        <div class="bg-white p-6">
+          <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Price</dt>
+          <dd class="mt-1 text-sm font-medium text-slate-800">
+            {{ course.price | currency: 'USD' : 'symbol' : '1.0-2' }}
+          </dd>
+        </div>
+        <div class="bg-white p-6">
+          <dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Created Date</dt>
+          <dd class="mt-1 text-sm font-medium text-slate-800">
+            {{ course.createdDate | date: 'fullDate' }}
+          </dd>
+        </div>
+      </dl>
+
+      <!-- Description -->
+      <div class="border-t border-slate-100 p-6">
+        <h2 class="text-xs font-medium uppercase tracking-wide text-slate-400">Description</h2>
+        @if (course.description) {
+          <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+            {{ course.description }}
+          </p>
+        } @else {
+          <p class="mt-2 text-sm italic text-slate-400">No description provided.</p>
+        }
+      </div>
+    }
+  </div>
+</section>
